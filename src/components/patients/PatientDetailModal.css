@@ -1,0 +1,430 @@
+/* ============================================================
+   SYNCHRO — Premium Light Healthcare SaaS Patient EMR Record
+   Portal Modal Overlay (Top Stacking Context z-index: 99999)
+   ============================================================ */
+
+.patient-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: fadeInModal 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.patient-modal-container {
+  position: relative;
+  width: min(1360px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  background-color: #f6fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: #0f172a;
+}
+
+/* ── 1. STICKY LIGHT HEADER ────────────────────────────────── */
+.patient-modal-header {
+  padding: 20px 28px;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.patient-avatar-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.patient-identity-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.patient-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.modal-patient-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a !important;
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.modal-patient-id {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  color: #0284c7 !important;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.modal-patient-demographics {
+  font-size: 13px;
+  color: #64748b !important;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.modal-close-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569 !important;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.modal-close-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a !important;
+  border-color: #94a3b8;
+}
+
+/* ── 2. LIGHT CURRENT STAGE STATUS STRIP ───────────────────── */
+.patient-stage-strip {
+  padding: 12px 28px;
+  background-color: #f0f9ff;
+  border-bottom: 1px solid #bae6fd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.stage-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stage-text-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stage-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  color: #0284c7;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.stage-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a !important;
+}
+
+.stage-next-step {
+  font-size: 12px;
+  color: #475569;
+}
+
+.text-cyan { color: #0284c7 !important; }
+.text-teal { color: #0d9488 !important; }
+.text-indigo { color: #4338ca !important; }
+.text-purple { color: #7e22ce !important; }
+.text-blue { color: #2563eb !important; }
+
+/* ── 3. SCROLLABLE CONTENT BODY (2-COLUMN WHITE CARDS) ─────── */
+.patient-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  background-color: #f6fafc;
+  box-sizing: border-box;
+}
+
+@media (max-width: 960px) {
+  .patient-modal-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.modal-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* White Information Cards */
+.modal-section-card {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  min-width: 0;
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.card-section-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a !important;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* High-Contrast Field Grid System */
+.info-grid-2col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 20px;
+  min-width: 0;
+}
+
+.info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.info-field.field-full {
+  grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+  .info-grid-2col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .info-field.field-full {
+    grid-column: span 1;
+  }
+}
+
+.info-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748b !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.info-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a !important;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.text-highlight {
+  color: #0f172a !important;
+}
+
+.info-subtext {
+  font-size: 11.5px;
+  color: #64748b !important;
+  margin-top: 1px;
+}
+
+.info-notes-text {
+  font-size: 12px;
+  color: #334155 !important;
+  line-height: 1.5;
+  margin: 0;
+  background-color: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  overflow-wrap: break-word;
+}
+
+/* Light Pre-Op Clearance Rows */
+.clearance-rows-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.clearance-row {
+  height: 52px;
+  padding: 0 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background-color 0.15s ease;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.clearance-row:hover {
+  background-color: #f1f5f9;
+}
+
+.clearance-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.clearance-item-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0f172a !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 4. STICKY LIGHT FOOTER ───────────────────────────────── */
+.patient-modal-footer {
+  padding: 16px 28px;
+  border-top: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #64748b !important;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.footer-system-id strong {
+  color: #0f172a !important;
+}
+
+.footer-sep {
+  color: #94a3b8;
+}
+
+.modal-done-btn {
+  background-color: #f0fdf4;
+  border: 1px solid #0d9488;
+  color: #0d9488 !important;
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.modal-done-btn:hover {
+  background-color: #d1fae5;
+  border-color: #059669;
+  color: #047857 !important;
+}
